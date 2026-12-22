@@ -1,15 +1,17 @@
-package entity;
+package com.example.P1InventoryManagementSystem.entity;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 import java.math.BigDecimal;
 
+@Entity
 public class Product {
 
     @Id
     private Long id;
     private String name;
-    private String desciption;
+    private String description;
     private String category;
     private BigDecimal price;
     private Integer quantity;
@@ -31,12 +33,12 @@ public class Product {
         this.name = name;
     }
 
-    public String getDesciption() {
-        return desciption;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDesciption(String desciption) {
-        this.desciption = desciption;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getCategory() {
