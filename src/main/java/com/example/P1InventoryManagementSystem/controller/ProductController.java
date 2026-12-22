@@ -1,6 +1,7 @@
 package com.example.P1InventoryManagementSystem.controller;
 
 import com.example.P1InventoryManagementSystem.entity.Product;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<Product> createProduct (@RequestBody Product product){
+    public ResponseEntity<Product> createProduct (@RequestBody @Valid Product product){
         Product productResp = productService.createProduct(product);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -50,7 +51,7 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id,
-                                                 @RequestBody Product productReq){
+                                                 @RequestBody @Valid Product productReq){
         Product productResp = productService.updateProduct(id, productReq);
 
         if(productReq == null){

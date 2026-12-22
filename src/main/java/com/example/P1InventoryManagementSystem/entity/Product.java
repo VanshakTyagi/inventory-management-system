@@ -2,6 +2,7 @@ package com.example.P1InventoryManagementSystem.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
@@ -10,11 +11,26 @@ public class Product {
 
     @Id
     private Long id;
+
+    @NotBlank(message = "Product name is required")
+    @Size(min = 2, max = 100,
+            message = "Name must contain 2 to 100 characters")
     private String name;
+
+    @Size(max = 255, message = "Description cannot exceed 255 characters")
     private String description;
+
+    @NotBlank(message = "category is required.")
     private String category;
+
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
     private BigDecimal price;
+
+    @NotNull(message = "Quantity is required")
+    @PositiveOrZero(message = "Quantity cannot be negative")
     private Integer quantity;
+
     private Boolean isDeleted;
 
     public Long getId() {
