@@ -86,7 +86,15 @@ public class Product {
         this.quantity = quantity;
     }
 
-    public Boolean isDeleted() {
+    public String getSku() {
+        return sku;
+    }
+
+    public void setSku(String sku) {
+        this.sku = sku;
+    }
+
+    public Boolean getDeleted() {
         return isDeleted;
     }
 

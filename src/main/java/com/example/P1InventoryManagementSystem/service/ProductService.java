@@ -1,6 +1,8 @@
 package com.example.P1InventoryManagementSystem.service;
 
 import com.example.P1InventoryManagementSystem.entity.Product;
+import com.example.P1InventoryManagementSystem.exception.DuplicateIdException;
+import com.example.P1InventoryManagementSystem.exception.DuplicateSkuException;
 import org.springframework.stereotype.Service;
 import com.example.P1InventoryManagementSystem.repository.ProductRepository;
 
@@ -17,8 +19,22 @@ public class ProductService {
     }
 
     public Product createProduct(Product productReq){
-        Product productResp = productRepository.save(productReq);
-        return productResp;
+
+        if(productRepository.existsBySku((productReq.getSku()))){
+            throw new DuplicateSkuException(
+                    "Product with SKU" + productReq.getSku() + " already exists."
+            );
+        }
+
+        if (productRepository.existsById(productReq.getId())) {
+            throw new DuplicateIdException(
+                    "Product with ID " + productReq.getId()
+                            + " already exists"
+            );
+        }
+        productReq.setDeleted(false);
+
+        return productRepository.save(productReq);
     }
 
     public List<Product> getAllProducts(){

@@ -10,7 +10,8 @@ import java.util.Optional;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    Optional<Product> findBySKU(Long id);
+    Optional<Product> findBySku(Long id);
 
-    boolean existsBySKU(String sku);
+    boolean existsBySku(String sku);
+
 }
