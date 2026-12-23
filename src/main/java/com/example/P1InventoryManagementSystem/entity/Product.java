@@ -1,5 +1,6 @@
 package com.example.P1InventoryManagementSystem.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.*;
@@ -30,6 +31,10 @@ public class Product {
     @NotNull(message = "Quantity is required")
     @PositiveOrZero(message = "Quantity cannot be negative")
     private Integer quantity;
+
+    @Column(unique = true, nullable = false)
+    @NotBlank(message = "SKU is required")
+    private String sku;
 
     private Boolean isDeleted;
 
